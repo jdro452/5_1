@@ -31,6 +31,12 @@ public class Service {
   }
 
   public Student findStudentByName(String name) {
+    for(Student student: students){
+      if(student.GetName().equalsIgnoreCase(name)){
+        return student;
+      }
+    }
+
     return null;
   }
 }

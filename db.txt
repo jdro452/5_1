@@ -46,3 +46,5 @@ Janusz  40
 s s 4
 Krzysztof  20
 Janusz  40
+Krzysztof  20
+Janusz  40

@@ -14,10 +14,10 @@ class Main {
     try {
       Scanner scanner = new Scanner(System.in);
       Service s = new Service();
-      s.addStudent(new Student("Krzysztof","", 20));
-      s.addStudent(new Student("Janusz","", 40));
+      s.addStudent(new Student("Krzysztof","", 20,""));
+      s.addStudent(new Student("Janusz","", 40,""));
 
-      System.out.println("1.dodaj studenta 2.wypisz liste studentow");
+      System.out.println("1.dodaj studenta 2.wypisz liste studentow 3.wyszukaj studenta 4.usun studenta 5.zaktualizuj dane studenta");
       int wyb = scanner.nextInt();
 
       switch(wyb){
@@ -31,7 +31,7 @@ class Main {
           int wiek=scanner.nextInt();
           System.out.println("podaj date");
           int date=scanner.next();
-          s.addStudent(new Student(imie,nazwisko,wiek));
+          s.addStudent(new Student(imie,nazwisko,wiek,date));
           break;
           
         case 2:
@@ -39,6 +39,18 @@ class Main {
           for(Student current : students) {
             System.out.println(current.ToString());
           }
+        case 3:
+          System.out.print("podaj dane studenta");
+          String query = scanner.nextLine();
+
+          Student found = manager.findStudentByName(query);
+          if(found != null){
+            System.out.println("znaleziono" + found);
+
+          }else{
+            System.out.println("nie znaleziono");
+          }
+
           break;
       }
           
